@@ -17,7 +17,18 @@ As discussed in the README tracking the user with a high degree of accuracy cons
 When in a low battery state, the menu to access starting a new trip is disabled and any currently running location service is terminated. If the app is paused and the location/tracking service is running in the foreground, the tracking service is also stopped. Once the user re-opens the app to the New Trip tracking screen, the user is notified the track was aborted and the user must exit the screen.  If the battery has since been charged the user can re-start the trip tracking service.
 
 ## Mock Build Variant
+Android development with maps and location services presents some unique challenges for generating location updates while sitting at the development console.  There are several options available that use either the Android emulator or a real device using mocked data for the FusedLocationProviderClient.  However, I found that providing my own custom mocked location service was the best option for my development needs. 
 
+By creating a common API that could be used to stop and start location updates for a general location service I could abstract the location service implementation and provide the common API to a client of the location service. This enabled the swapping of any location service without requiring client code changes. In my architecture, the location service sends location updates to a LocationProcessorService via an intent which consumes the location sample. As long as the sample is wrapped in a common data structure the LocationProcessorService also doesn't care where the sample comes from. This provides abstraction for both the requesting client and consumer of the location samples.
+
+Rather than dive into Android's dependency injection tool sets, I opted to inject the mock location service in a distinct build variant, i.e. the mock variant. The mock variant is a variant of debug with the mocked location source code in its own mock source folder which keeps it out of the release build.  Folders for release and debug hold the release version of the location service.
+
+The debug and release variants utilize the FusedLocationService with all location services deriving from a common abstract LocationService base class.
+
+The mocked location service consumes a json file with location coordinates that can either be generated or captured while on a trip. 
+
+Using the mock variant is the easiest way to experience trip tracking without leaving your desk!
+ 
 
 ## Database
 
