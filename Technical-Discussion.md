@@ -17,7 +17,7 @@ As discussed in the README tracking the user with a high degree of accuracy cons
 When in a low battery state, the menu to access starting a new trip is disabled and any currently running location service is terminated. If the app is paused and the location/tracking service is running in the foreground, the tracking service is also stopped. Once the user re-opens the app to the New Trip tracking screen, the user is notified the track was aborted and the user must exit the screen.  If the battery has since been charged the user can re-start the trip tracking service.
 
 ## Mock Build Variant
-Android development with maps and location services presents some unique challenges for generating location updates while sitting at the development console.  There are several options available that use either the Android emulator or a real device using mocked data for the FusedLocationProviderClient.  However, I found that providing my own custom mocked location service was the best option for my development needs. 
+Android development incorporating maps and location services presents some unique challenges for generating location updates while sitting at the development console.  There are several options available that use either the Android emulator or a real device using mocked data for the FusedLocationProviderClient.  However, I found that providing a custom mocked location service was the most straightforward approach for easily supplying mocked location samples for developmet. 
 
 By creating a common API that could be used to stop and start location updates for a general location service I could abstract the location service implementation and provide the common API to a client of the location service. This enabled the swapping of any location service without requiring client code changes. In my architecture, the location service sends location updates to a LocationProcessorService via an intent which consumes the location sample. As long as the sample is wrapped in a common data structure the LocationProcessorService also doesn't care where the sample comes from. This provides abstraction for both the requesting client and consumer of the location samples.
 
@@ -31,6 +31,13 @@ Using the mock variant is the easiest way to experience trip tracking without le
  
 
 ## Database
+For this project, I elected to keep the database on the device rather than in the cloud. A Sqlite database implementation containing two tables provided data persistence for the application. A Segment table holding segment records which correspond to trips contains the latitude and longitude bounding box coordinates for the trip, the trip distance, duration, and favorite status. A second table, Location, holds records corresponding to the location samples with a latitude and longitude coordinate and timestamp.
+
+A foreign key constraint should be used to enforce the relationship between a segment and the location samples that make up that segment. On my development PC, I could build a Sqlite database and apply the foreign key constraints as expected but I could not get the foreign key constraints to work properly on the Android device. 
+
+The project specification requirements required that a ContentProvider be implemented if a local database was used.  The TracksContentProvider class defines the API for accessing the database via a ContentProvider. The usual CRUD operations are supported as well as a raw JOIN query for retrieving locations that belong to a segment.  
+
+Loaders are used per requirement to load data into views and data structures.
 
 
 ## Areas For Improvement
