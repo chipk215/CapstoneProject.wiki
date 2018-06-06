@@ -19,7 +19,7 @@
 
 [X] App validates all input from servers and users.  
 
-[ ] App includes support for accessibility.  (Content descriptions, D-pad)
+[ ] App includes support for accessibility.  (App uses Content descriptions)
 
 [X] App keeps all strings in strings.xml.   
 
@@ -37,7 +37,7 @@
 
 ## Material Design  
 [X] App them extends AppCompat.    
-[ ] App uses an app bar and associated toolbars.  
+[X] App uses an app bar and associated toolbars. (Up button navigation and menus)  
 [X] App uses standard transitions between activities. (Animated slide in/out)  
 
 ## Building  
