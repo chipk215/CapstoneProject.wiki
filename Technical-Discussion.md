@@ -37,18 +37,8 @@ A foreign key constraint should be used to enforce the relationship between a se
 
 The project specification requirements required that a ContentProvider be implemented if a local database was used.  The TracksContentProvider class defines the API for accessing the database via a ContentProvider. The usual CRUD operations are supported as well as a raw JOIN query for retrieving locations that belong to a segment.  
 
-Loaders are used per requirement to load data into views and data structures.
+Loaders are used per requirement to load data into views and data structures.  
 
-
-## Areas For Improvement
-
-### Material UI
-
-### Loaders
-
-### Foreign Keys
-
-### Test
 
 
 
