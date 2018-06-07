@@ -1,4 +1,7 @@
-## Execute Instrumentation and Unit Tests
+
+# Permissions
+* Deny permission.
+* Approve permissions.
 
 # Phone
 
