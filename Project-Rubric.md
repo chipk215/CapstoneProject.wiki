@@ -56,10 +56,11 @@ Must implement at least one of the these three:
 [ ] If app regularly pulls or sends data to/from a web srvice or API, app updates data in its cache using a SyncAdapter or JobDispatcher.  
 
 [X] If app needs to pull or send data to/from a web service or API only once, or on a per request basis the app uses an **IntentService** to do so.  
-&nbsp;&nbsp;&nbsp; App uses two services:  
+&nbsp;&nbsp;&nbsp; App uses three services:  
  &nbsp;&nbsp;&nbsp;(1) FusedLocationService which is not an Intent Service but binds to an activity when the app is started and unbinds and promotes to a foreground service when the app is paused with tracking enabled.  
-&nbsp;&nbsp;&nbsp;(2) **LocationProcessorService is an Intent Service** which processes raw location samples received from the FusedLocationService.
-
+&nbsp;&nbsp;&nbsp;(2) **LocationProcessorService is an Intent Service** which processes raw location samples received from the FusedLocationService.  
+&nbsp;&nbsp;&nbsp;(3) **TrackMeWidgetService an Intent Service** that is updated when the user starts or stops tracking.  
+ 
 [X] Short on demand requests are implemented using AsyncTasks.  
 &nbsp;&nbsp;&np; **App uses AsyncTasks** for:  
 &nbsp;&nbsp;&nbsp;(1) Deleting trips  
