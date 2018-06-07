@@ -19,7 +19,7 @@
 
 [X] App validates all input from servers and users.  
 
-[ ] App includes support for accessibility.  (App uses Content descriptions)
+[X] App includes support for accessibility.  (App uses Content descriptions)
 
 [X] App keeps all strings in strings.xml.   
 
